@@ -39,3 +39,14 @@ def search(question: str, passages: list[Passage], top_k: int = 3) -> list[Passa
     scored = [item for item in scored if item[0] > 0]  # drop passages with no overlap
     scored.sort(key=lambda item: item[0], reverse=True)  # best first
     return [p for _, p in scored[:top_k]]
+
+
+STOPWORDS = set("the and for are you can how what when who why does with from this that have has get many much our your about there any not is of".split())
+
+def search_v2(question, passages, top_k=3, min_score=2):
+    q = _words(question) - STOPWORDS  # drop common words
+    needed = min(min_score, max(len(q), 1))
+    scored = [(len(q & _words(p.text)), p) for p in passages]
+    scored = [item for item in scored if item[0] >= needed]
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [p for _, p in scored[:top_k]]
