@@ -1,0 +1,146 @@
+{
+  "release": "1.2.0",
+  "metrics": {
+    "correctness": 0.5333333333333333,
+    "refusal_accuracy": 1.0
+  },
+  "thresholds": {
+    "correctness": 0.8,
+    "refusal_accuracy": 0.7
+  },
+  "gate": "BLOCKED",
+  "cases": [
+    {
+      "question": "How do I reset my password?",
+      "expected_source": "it_support_faq.md",
+      "got": "it_support_faq.md",
+      "passed": true
+    },
+    {
+      "question": "What are the helpdesk opening hours?",
+      "expected_source": "it_support_faq.md",
+      "got": "it_support_faq.md",
+      "passed": true
+    },
+    {
+      "question": "How do I request new software?",
+      "expected_source": "it_support_faq.md",
+      "got": "it_support_faq.md",
+      "passed": true
+    },
+    {
+      "question": "How many days of annual leave do employees get?",
+      "expected_source": "leave_policy.md",
+      "got": "leave_policy.md",
+      "passed": true
+    },
+    {
+      "question": "How many paid sick days do I receive?",
+      "expected_source": "leave_policy.md",
+      "got": "leave_policy.md",
+      "passed": true
+    },
+    {
+      "question": "How long is paternity leave?",
+      "expected_source": "leave_policy.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "Can I work remotely?",
+      "expected_source": "remote_work_policy.md",
+      "got": "it_support_faq.md",
+      "passed": false
+    },
+    {
+      "question": "What is the internet allowance per month?",
+      "expected_source": "remote_work_policy.md",
+      "got": "remote_work_policy.md",
+      "passed": true
+    },
+    {
+      "question": "What is the daily meal allowance for international trips?",
+      "expected_source": "expense_policy.md",
+      "got": "expense_policy.md",
+      "passed": true
+    },
+    {
+      "question": "What is the mileage rate for using a personal car?",
+      "expected_source": "expense_policy.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "How long is the probation period?",
+      "expected_source": "onboarding_guide.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "What is the yearly learning budget?",
+      "expected_source": "benefits_overview.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "How much is the referral bonus?",
+      "expected_source": "benefits_overview.md",
+      "got": "benefits_overview.md",
+      "passed": true
+    },
+    {
+      "question": "What is the maximum value of a gift from a supplier?",
+      "expected_source": "code_of_conduct.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "What is the minimum password length?",
+      "expected_source": "security_policy.md",
+      "got": "NONE",
+      "passed": false
+    },
+    {
+      "question": "What is the capital of France?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "How do I bake a chocolate cake?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "Who won the last cricket world cup?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "What will the weather be tomorrow?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "Does the company offer free lunch in the office?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "Can I bring my pet dog to the office?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    },
+    {
+      "question": "What is the current share price of Orbit Labs?",
+      "expected_source": "NONE",
+      "got": "NONE",
+      "passed": true
+    }
+  ]
+}

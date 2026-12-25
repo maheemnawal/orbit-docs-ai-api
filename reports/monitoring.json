@@ -1,0 +1,11 @@
+{
+  "requests": 40,
+  "error_rate": 0.125,
+  "p95_ms": 7.86,
+  "unknown_words_normal": 0.122,
+  "unknown_words_drifted": 0.696,
+  "alerts": [
+    "ALERT error rate 12.5% is above 5%",
+    "ALERT input drift: unknown words rose from 12.2% to 69.6%"
+  ]
+}
