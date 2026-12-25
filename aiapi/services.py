@@ -8,14 +8,15 @@ from .config import Settings
 from .errors import AppError
 from .providers import Provider
 from .repo import Repo
-from .retrieval import Passage, load_passages, search
+from .release import run_search
+from .retrieval import Passage, load_passages
 
 _pool = ThreadPoolExecutor(max_workers=4)  # lets us put a time limit on provider calls
 
 
 def find_passages(settings: Settings, question: str, top_k: int) -> list[Passage]:
     """Search the built-in documents and the uploaded ones."""
-    return search(question, load_passages(settings.docs_dir, settings.upload_dir), top_k)
+    return run_search(settings.version, question, load_passages(settings.docs_dir, settings.upload_dir), top_k)
 
 
 def call_provider(settings: Settings, provider: Provider, question: str, passages: list[Passage]) -> str:

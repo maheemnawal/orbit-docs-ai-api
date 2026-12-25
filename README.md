@@ -42,18 +42,16 @@ reader: `demo-key-123`, editor: `demo-key-456`, admin: `demo-key-789`. Send as `
 | GET | /health | public | Health check |
 | GET | /ready | public | Readiness check (database) |
 | POST | /v1/auth/token | any key | Generate JWT |
-| POST | /v1/questions | editor | Ask a question |
+| POST | /v1/questions | any role | Ask a question |
 | GET | /v1/questions | reader | Question history |
 | GET | /v1/questions/{id} | reader | One question |
-| DELETE | /v1/questions/{id} | editor/admin | Delete a question |
+| DELETE | /v1/questions/{id} | admin | Delete a question |
 | POST | /v1/documents | editor | Upload a document |
 | GET | /v1/documents | reader | List documents |
-| POST | /v1/reports | editor | Start report job (`Idempotency-Key` header) |
+| POST | /v1/reports | editor/admin | Start report job (`Idempotency-Key` header) |
 | GET | /v1/jobs/{id} | reader | Job status |
 | POST | /v1/admin/cleanup | admin | Delete finished jobs |
 | POST | /v1/ask/stream | reader | Stream an answer |
-
-(Check the exact role of each route in `aiapi/routers/*.py` and fix this table if it differs.)
 
 ## Tests
 ```bash
@@ -74,3 +72,20 @@ Routers handle HTTP only. `services.py` holds business logic (retries, upload va
 `repo.py` holds all database queries, `providers.py` hides the AI provider behind an interface so tests can
 swap in fakes. Errors are raised as `AppError` and converted to one JSON shape:
 `{"error": {"code", "message", "request_id"}}`. Provider failures never expose internal details.
+## Module 9: MLOps and LLMOps
+Run these after the setup steps (with `LLM_PROVIDER=local`).
+
+| Command | What it does | Evidence |
+|---|---|---|
+| `python evaluate.py 1.0.0` | score the baseline (blocked) | `reports/eval_1.0.0.json` |
+| `python evaluate.py 1.1.0` | score the candidate (passes) | `reports/eval_1.1.0.json` |
+| `python evaluate.py 1.2.0` | score the broken release (blocked) | `reports/eval_1.2.0.json` |
+| `python monitor.py` | 40 requests, error rate, P95, alerts, drift | `reports/monitoring.json`, `requests.jsonl` |
+| `python rollback_demo.py` | simulated bad release, rollback, recovery | `reports/rollback.txt` |
+| `mlflow ui --backend-store-uri sqlite:///mlflow.db` | compare runs at http://127.0.0.1:5000 | `screenshots/` |
+
+The live release is set in `releases/current.txt`; `APP_RELEASE` overrides it. To roll back, write the last good version into that file, restart the service and run `python evaluate.py`.
+
+**Metrics:** correctness is the share of answerable questions whose top source is right (threshold 0.80). Refusal accuracy is the share of unanswerable questions that get no source (threshold 0.70).
+
+**Limitations:** the model is a mock, the golden set is small, traffic is simulated, and word matching has no understanding of word forms or meaning.

@@ -21,6 +21,9 @@ class JsonFormatter(logging.Formatter):
         rid = getattr(record, "request_id", None)  # optional correlation id
         if rid:
             data["request_id"] = rid
+        for key in ("version", "status", "latency_ms"):
+            if hasattr(record, key):
+                data[key] = getattr(record, key)
         return json.dumps(data)
 
 

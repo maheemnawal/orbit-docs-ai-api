@@ -1,5 +1,6 @@
 """Application factory: wires settings, database, middleware, error handlers and routers together."""
 import logging
+import time
 import uuid
 from contextlib import asynccontextmanager
 from typing import Optional
@@ -51,13 +52,15 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
         """Add a request id, enforce the body-size limit and log one line per request."""
         rid = uuid.uuid4().hex[:8]  # short correlation id
         request.state.request_id = rid
+        started = time.perf_counter()
         size = int(request.headers.get("content-length") or 0)  # declared body size
         if size > settings.max_body_bytes:  # refuse huge bodies early
             response = JSONResponse(status_code=413, content={"error": {"code": "BODY_TOO_LARGE", "message": "Request body is too large", "request_id": rid}})
         else:
             response = await call_next(request)  # run the route
         response.headers["X-Request-ID"] = rid  # give the id back to the client
-        log.info("%s %s -> %s", request.method, request.url.path, response.status_code, extra={"request_id": rid})  # no bodies, no keys
+        log.info("%s %s -> %s", request.method, request.url.path, response.status_code, extra={"request_id": rid, "version": settings.version, "status": response.status_code,
+                                                   "latency_ms": round((time.perf_counter() - started) * 1000, 2)})  # no bodies, no keys
         return response
 
     install_error_handlers(app)

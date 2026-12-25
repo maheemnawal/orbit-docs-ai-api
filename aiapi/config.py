@@ -1,6 +1,9 @@
 """Settings: every value comes from environment variables (or a .env file) and is validated at start-up."""
 from pathlib import Path
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from .release import current_release
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # the project folder (one level above aiapi/)
 
@@ -9,7 +12,7 @@ class Settings(BaseSettings):
     """All configuration in one typed object. Defaults are safe for learning, NOT for production."""
 
     app_name: str = "Orbit Docs AI API"  # shown in /docs and /health
-    version: str = "1.0.0"  # API version reported by /health
+    version: str = Field(default_factory=current_release)  # live release, reported by /health
     llm_provider: str = "local"  # local (offline mock) | azure | openai
 
     database_url: str = f"sqlite:///{BASE_DIR / 'data' / 'app.db'}"  # where the data lives

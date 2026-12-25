@@ -43,10 +43,10 @@ def search(question: str, passages: list[Passage], top_k: int = 3) -> list[Passa
 
 STOPWORDS = set("the and for are you can how what when who why does with from this that have has get many much our your about there any not is of".split())
 
-def search_v2(question, passages, top_k=3, min_score=2):
-    q = _words(question) - STOPWORDS  # drop common words
-    needed = min(min_score, max(len(q), 1))
+
+def search_v2(question: str, passages: list[Passage], top_k: int = 3, min_score: int = 2) -> list[Passage]:
+    q = _words(question) - STOPWORDS
     scored = [(len(q & _words(p.text)), p) for p in passages]
-    scored = [item for item in scored if item[0] >= needed]
+    scored = [item for item in scored if item[0] >= min(min_score, max(len(q), 1))]
     scored.sort(key=lambda item: item[0], reverse=True)
     return [p for _, p in scored[:top_k]]

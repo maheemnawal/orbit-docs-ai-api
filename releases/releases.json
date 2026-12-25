@@ -1,0 +1,5 @@
+{
+  "1.0.0": {"search": "v1", "note": "baseline keyword search"},
+  "1.1.0": {"search": "v2", "min_score": 2, "note": "ignores common words, needs a minimum score"},
+  "1.2.0": {"search": "v2", "min_score": 50, "note": "deliberately broken, for the gate and rollback demo"}
+}
